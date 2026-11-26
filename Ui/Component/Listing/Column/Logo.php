@@ -23,6 +23,8 @@ use Magento\Store\Model\StoreManagerInterface;
 class Logo extends Column
 {
     protected $storeManager;
+    /** @var \Magento\Framework\UrlInterface injected in the constructor; declared so PHP 8.2+ does not create it dynamically (OTRS 615886) */
+    protected $urlBuilder;
 
     /**
      * Constructor

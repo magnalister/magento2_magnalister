@@ -1,0 +1,11 @@
+/*
+ * magnalister entry in the Magento admin menu: the magnalister mark instead of the default
+ * hexagon. Drawn as a mask filled with the link colour, so it follows the normal, hover and
+ * active colours of the other menu icons.
+ */
+#menu-redgecko-magnalister-menu > a:before {
+    content: '';
+    background-color: currentColor;
+    -webkit-mask: url(../images/menu-icon.svg) center / contain no-repeat;
+    mask: url(../images/menu-icon.svg) center / contain no-repeat;
+}
