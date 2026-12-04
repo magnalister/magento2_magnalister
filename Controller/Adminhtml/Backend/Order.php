@@ -56,9 +56,10 @@ class Order extends \Magento\Backend\App\Action
         if ($platform === 'otto') {
             $returnCarrier = $this->getRequest()->getPost('returnCarrier');
             $returnTrackingNumber = $this->getRequest()->getPost('returnTrackingNumber');
+            $returnWarehouse = $this->getRequest()->getPost('returnWarehouse');
 
-            if ($returnCarrier !== '' || $returnTrackingNumber !== '') {
-                $updateData = json_encode(['returnCarrier' => $returnCarrier, 'returnTrackingNumber' => $returnTrackingNumber]);
+            if ($returnCarrier !== '' || $returnTrackingNumber !== '' || ($returnWarehouse !== null && $returnWarehouse !== '')) {
+                $updateData = json_encode(['returnCarrier' => $returnCarrier, 'returnTrackingNumber' => $returnTrackingNumber, 'returnWarehouse' => $returnWarehouse]);
             } else {
                 $updateData = null;
             }

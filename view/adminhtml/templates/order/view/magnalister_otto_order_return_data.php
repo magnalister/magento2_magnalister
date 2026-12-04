@@ -3,7 +3,8 @@
         $oI18n = MLI18n::gi();
         $returnData = $block->getMagnalisterOrder()->get('shopAdditionalOrderField');
         $returnCarrier = isset($returnData['returnCarrier']) ? $returnData['returnCarrier'] : '';
-        $returnTrackingNumber = isset($returnData['returnTrackingNumber']) ? $returnData['returnTrackingNumber'] : ''; ?>
+        $returnTrackingNumber = isset($returnData['returnTrackingNumber']) ? $returnData['returnTrackingNumber'] : '';
+        $returnWarehouse = isset($returnData['returnWarehouse']) ? $returnData['returnWarehouse'] : ''; ?>
     <section class="admin__page-section order-view-billing-shipping">
         <div class="admin__page-section-title">
             <span class="title"><?php echo $oI18n->sOtto_order_detail_header ?> <img src="<?php echo $block->getMagnalisterOrder()->getLogo() ?>"/></span>
@@ -27,6 +28,11 @@
                     <div class="admin__page-section-item-content">
                         <label style="font-size: 1.4rem; font-weight: 600;"><?php echo $oI18n->sOtto_order_detail_return_tracking_key ?></label>
                         <input type="text" name="returnTrackingNumber" value="<?php echo $returnTrackingNumber ?>" id="returnTrackingNumber" class="admin__control-text">
+                    </div>
+
+                    <div class="admin__page-section-item-content" style="margin-left: 15px;">
+                        <label style="font-size: 1.4rem; font-weight: 600;"><?php echo $oI18n->sOtto_order_detail_return_warehouse ?></label>
+                        <input type="text" name="returnWarehouse" value="<?php echo htmlspecialchars($returnWarehouse, ENT_QUOTES, 'UTF-8') ?>" id="returnWarehouse" class="admin__control-text">
                     </div>
                 </div>
                 <div class="admin__page-section-item-content order-history-comments-actions">
@@ -55,6 +61,7 @@
                 var platform = document.getElementById("magnalister_return_tracking_data").dataset.platform;
                 var carrier = document.getElementById("returnCarrier").value;
                 var returnKey = document.getElementById("returnTrackingNumber").value;
+                var returnWarehouse = document.getElementById("returnWarehouse").value;
                 var formKey = document.getElementById("mangalisterFormKey").value;
 
                 var xmlHttp = new XMLHttpRequest();
@@ -79,6 +86,7 @@
                 formData.append('platform', platform);
                 formData.append('returnCarrier', carrier);
                 formData.append('returnTrackingNumber', returnKey);
+                formData.append('returnWarehouse', returnWarehouse);
                 formData.append('form_key', formKey);
 
                 xmlHttp.open(document.getElementById('magnalister_return_tracking_data').method, document.getElementById('magnalister_return_tracking_data').action);

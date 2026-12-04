@@ -2,11 +2,11 @@
    "name": "redgecko/magnalister",
    "type": "magento2-module",
    "description": "magnalister",
-   "version": "3.4.0",
+   "version": "3.4.1",
    "homepage": "",
    "license": "Apache-2.0",
    "require": {
-      "redgecko/magnalisterlibrary": "3.4.0"
+      "redgecko/magnalisterlibrary": "3.4.1"
    },
    "authors": [
       {
