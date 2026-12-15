@@ -16,3 +16,18 @@
 - Amazon - Order Details: Added a link in the order details that opens the order in Amazon Seller Central
 - Amazon, eBay - Order Details: The order links appear in rows labeled "Amazon Seller Central" and "eBay Seller Hub"
 - eBay - Order Details: The Seller Hub link text now explains that it opens the order, and the link opens in a new tab
+
+# 3.4.3
+- Admin Menu: The magnalister entry now shows the magnalister icon instead of Magento's default icon
+- All Marketplaces - Layout: The footer no longer overlaps the page content when the shop uses an HTML minifier
+- All Marketplaces - Logs: Times in "Search in order logs" and in the "Log explorer" are now shown in your local time with the time zone, e.g. "18:16:34 CET", instead of the server time (often UTC)
+- All Marketplaces - Order Import: Orders are no longer imported hours late with "Order import skipped - locked by another process" when a shop has several accounts of the same marketplace or after an import crashed with a fatal error
+- Amazon - Order Import: Gift wrap lines are now named after the article and the gift paper ("Gift wrap for {SKU}: {paper}"), and free gift wraps and gift messages are imported as 0 € lines
+- Amazon, eBay - Product Preparation: Opening a prepared product no longer causes PHP warnings when its stored attribute matching is missing
+- Amazon, eBay, Etsy, Hood, Kaufland, METRO, OTTO, Temu - Attribute Matching: The attribute matching no longer stays at "Loading..." when an HTML minifier such as FroshPlatformHtmlMinify is active
+- Amazon, eBay, Kaufland, Cdiscount, Hood, PriceMinister, METRO, Etsy, Ricardo, Check24, idealo - Inventory: Products whose SKU starts with a space are shown with their shop data again; Check24 and idealo now show the marketplace data immediately and load the shop data afterwards
+- eBay - Order Import: Added a space between the tax amount and "Tax/VAT handled by eBay" in the order details
+- eBay - Product Upload: Variation names and attribute values no longer repeat the quantity when the base price is added (e.g. "500g Klar" no longer becomes "500g Klar 500 g (...)")
+- Temu - Configuration: A payment or shipping method of the order import that is not valid for the shop is now named in an error message instead of silently keeping all Temu tabs locked, and "Payment Methods of the Orders" and "Shipping Service of the Orders" are now always shown
+- Temu - Product Preparation: Added the option "Product has no variation" for products without variants and a hint that Temu allows at most 2 variation attributes
+- Temu - Product Upload, Inventory Sync: New option "Align variant prices of a colour" under "Price and Stock" gives all sizes of a colour one price, so Temu no longer rejects apparel uploads with error 150010086
